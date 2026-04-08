@@ -1,0 +1,136 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+    {
+        "context": "Editor && vim_mode == normal && !VimWaiting && !menu",
+        "bindings": {
+            // standard leader things
+            "space s f": "file_finder::Toggle",
+            "space s g": "pane::DeploySearch",
+            "space space": "tab_switcher::ToggleAll",
+            "space f": "editor::Format",
+            "space t": "workspace::NewCenterTerminal",
+            "space q": "diagnostics::DeployCurrentFile",
+            "space d": "diagnostics::Deploy",
+
+            // pane movement
+            "ctrl-h": "workspace::ActivatePaneLeft",
+            "ctrl-l": "workspace::ActivatePaneRight",
+            "ctrl-k": "workspace::ActivatePaneUp",
+            "ctrl-j": "workspace::ActivatePaneDown",
+
+            "ctrl-w |": "workspace::ToggleZoom",
+
+            "g r": "editor::FindAllReferences",
+
+            "\\": "pane::RevealInProjectPanel"
+        }
+    },
+    {
+        "context": "Editor && vim_mode == insert",
+        "bindings": {
+            "h h": "vim::NormalBefore"
+        }
+    },
+    {
+        "context": "Terminal && vim_mode",
+        "bindings": {
+            "space :": "command_palette::Toggle"
+        }
+    },
+    {
+        "context": "Terminal && !vim_mode",
+        "bindings": {
+            "ctrl-\\ ctrl-n": "terminal::ToggleViMode"
+        }
+    },
+    {
+        "context": "ProjectPanel && not_editing",
+        "bindings": {
+            "\\": "workspace::ToggleLeftDock",
+            "a": "project_panel::NewFile",
+            "a d": "project_panel::NewDirectory",
+            "d": "project_panel::Delete",
+            "shift-c": "project_panel::CollapseSelectedEntry",
+            "z": "project_panel::CollapseAllEntries",
+            "c": "project_panel::Copy",
+            "x": "project_panel::Cut",
+            "v": "project_panel::Paste"
+        }
+    },
+    {
+        "context": "vim_mode == normal && !menu",
+        "bindings": {
+            "space /": "buffer_search::Deploy"
+        }
+    },
+    {
+        "context": "vim_mode == visual || vim_mode == normal",
+        "bindings": {
+            "s a": "vim::PushAddSurrounds",
+            "s d": "vim::PushDeleteSurrounds",
+            "s r": "vim::PushChangeSurrounds"
+        }
+    },
+    {
+        "context": "Dock || Pane",
+        "bindings": {
+            // pane movement
+            "ctrl-h": "workspace::ActivatePaneLeft",
+            "ctrl-l": "workspace::ActivatePaneRight",
+            "ctrl-k": "workspace::ActivatePaneUp",
+            "ctrl-j": "workspace::ActivatePaneDown",
+            "ctrl-w v": "pane::SplitVertical",
+            "ctrl-w q": "pane::CloseActiveItem",
+            "ctrl-w": null
+        }
+    },
+    {
+        "context": "(Diagnostics || Diagnostics > Editor) && VimControl && vim_mode == normal",
+        "bindings": {
+            "space q": "pane::CloseActiveItem"
+        }
+    },
+    {
+        "context": "Editor && VimControl && !menu",
+        "bindings": {
+            "space t d": "editor::ToggleInlineDiagnostics",
+            "space t h": "editor::ToggleInlayHints"
+        }
+    },
+    {
+        "context": "Editor && showing_completions",
+        "bindings": {
+            "ctrl-y": "editor::ConfirmCompletion"
+        }
+    },
+    {
+        // "context": "Menu",
+        "bindings": {
+            "ctrl-y": "menu::Confirm"
+        }
+    },
+    {
+        "context": "Pane",
+        "bindings": {
+            "ctrl-n": "search::SelectNextMatch",
+            "ctrl-p": "search::SelectPreviousMatch"
+        }
+    },
+    {
+        "context": "CommitEditor > Editor && vim_mode == normal",
+        "bindings": {
+            "escape": "git_panel::FocusChanges"
+        }
+    },
+    {
+        "bindings": {
+            "space t d": "editor::ToggleInlineDiagnostics"
+        }
+    }
+]
